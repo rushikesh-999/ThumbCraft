@@ -34,7 +34,7 @@ export default function HeroSection() {
             <motion.h1 className="text-5xl/17 md:text-6xl/21 font-medium max-w-3xl text-center"
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}   
+                viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 240, damping: 70, mass: 1 }}
             >
                 AI Thumbnail Generator for your  <span className="move-gradient px-3 rounded-xl text-nowrap">Videos.</span>
@@ -45,7 +45,7 @@ export default function HeroSection() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, type: "spring", stiffness: 320, damping: 70, mass: 1 }}
             >
-              Stop wasting hours on design. Get high-converting thumbnails in seconds with our advanced AI.</motion.p>
+                Stop wasting hours on design. Get high-converting thumbnails in seconds with our advanced AI.</motion.p>
             <motion.div className="flex items-center gap-4 mt-8"
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}

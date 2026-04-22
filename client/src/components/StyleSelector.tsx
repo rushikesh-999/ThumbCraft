@@ -64,9 +64,8 @@ const StyleSelector = ({
         </div>
 
         <ChevronDown
-          className={`w-5 h-5 text-zinc-400 transition-transform ${
-            isOpen ? "rotate-180" : ""
-          }`}
+          className={`w-5 h-5 text-zinc-400 transition-transform ${isOpen ? "rotate-180" : ""
+            }`}
         />
       </button>
 

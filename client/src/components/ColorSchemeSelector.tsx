@@ -12,16 +12,16 @@ const ColorSchemeSelector = ({ value, onChange }: { value: string; onChange: (co
                         className={`relative rounded-lg transition-all ${value === scheme.id && 'ring-2 ring-pink-600'} `}
                         title={scheme.name}>
 
-                            <div className="flex h-10 rounded-lg overflow-hidden">
-                                 {scheme.colors.map((color, i) => (
-                                    <div key={i} className="flex-1" style={{ backgroundColor: color }}/>
-                                 ))}
-                            </div>
+                        <div className="flex h-10 rounded-lg overflow-hidden">
+                            {scheme.colors.map((color, i) => (
+                                <div key={i} className="flex-1" style={{ backgroundColor: color }} />
+                            ))}
+                        </div>
 
                     </button>
                 ))}
             </div>
-<p className="text-xs text-zinc-400">Selected : {colorSchemes.find(s => s.id === value)?.name}</p>
+            <p className="text-xs text-zinc-400">Selected : {colorSchemes.find(s => s.id === value)?.name}</p>
         </div>
     )
 }

@@ -45,6 +45,7 @@ const colorSchemeDescriptions = {
 
 // -------------------- GENERATE THUMBNAIL --------------------
 export const genrateThumbnail = async (req: Request, res: Response) => {
+  let thumbnailId: any = null;
   try {
     const { userId } = req.session as any;
 
@@ -73,6 +74,7 @@ export const genrateThumbnail = async (req: Request, res: Response) => {
       text_overlay,
       isGenerating: true,
     });
+    thumbnailId = thumbnail._id;
 
     const model = "gemini-3-pro-image-preview";
 
@@ -147,6 +149,12 @@ export const genrateThumbnail = async (req: Request, res: Response) => {
         "FULL GEMINI RESPONSE:",
         JSON.stringify(response, null, 2)
       );
+
+      const blockReason = response?.promptFeedback?.blockReason;
+      if (blockReason) {
+         throw new Error(`Generation blocked by AI safety filters (${blockReason}). Please try a different description.`);
+      }
+
       throw new Error("Unexpected response from Gemini API");
     }
 
@@ -190,6 +198,13 @@ export const genrateThumbnail = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     console.error(error);
+    if (thumbnailId) {
+       try {
+           await Thumbnail.findByIdAndUpdate(thumbnailId, { isGenerating: false });
+       } catch(dbErr) {
+           console.error("Failed to update stuck thumbnail", dbErr);
+       }
+    }
     res.status(500).json({ message: error.message });
   }
 };

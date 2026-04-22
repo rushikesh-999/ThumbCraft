@@ -23,7 +23,7 @@ export default function FeaturesSection() {
                                 {feature.title}
                             </h3>
                             <p className="text-slate-400 line-clamp-2 pb-4">
-                                {feature.description} 
+                                {feature.description}
                             </p>
                         </div>
                     </motion.div>
