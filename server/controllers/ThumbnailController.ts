@@ -6,8 +6,6 @@ import {
   HarmCategory,
 } from "@google/genai";
 import ai from "../config/ai.js";
-import path from "node:path";
-import fs from "node:fs";
 import { v2 as cloudinary } from "cloudinary";
 
 // -------------------- STYLE PRESETS --------------------
@@ -160,37 +158,32 @@ export const genrateThumbnail = async (req: Request, res: Response) => {
 
     const parts = response.candidates[0].content.parts;
 
-    let finalBuffer: Buffer | null = null;
+    let base64Image: string | null = null;
+    let mimeType = "image/png";
 
     for (const part of parts) {
       if (part.inlineData?.data) {
-        finalBuffer = Buffer.from(part.inlineData.data, "base64");
+        base64Image = part.inlineData.data;
+        if (part.inlineData.mimeType) {
+          mimeType = part.inlineData.mimeType;
+        }
         break;
       }
     }
 
-    if (!finalBuffer) {
+    if (!base64Image) {
       throw new Error("Image generation failed: No image data returned");
     }
 
-    // -------------------- SAVE IMAGE LOCALLY --------------------
-    const filename = `final-output-${Date.now()}.png`;
-    const filepath = path.join("images", filename);
-
-    fs.mkdirSync("images", { recursive: true });
-    fs.writeFileSync(filepath, finalBuffer);
-
     // -------------------- UPLOAD TO CLOUDINARY --------------------
-    const uploadResult = await cloudinary.uploader.upload(filepath, {
-      resource_type: "image",
-    });
+    const uploadResult = await cloudinary.uploader.upload(
+      `data:${mimeType};base64,${base64Image}`,
+      { resource_type: "image" }
+    );
 
     thumbnail.image_url = uploadResult.secure_url;
     thumbnail.isGenerating = false;
     await thumbnail.save();
-
-    // Cleanup local file
-    fs.unlinkSync(filepath);
 
     res.json({
       message: "Thumbnail Generated",
