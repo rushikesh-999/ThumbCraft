@@ -17,7 +17,7 @@ export const footerData: IFooter[] = [
             { name: "Blogs", href: "#blogs" },
             { name: "Community", href: "#community" },
             { name: "Careers", href: "#careers" },
-            { name: "About", href: "#about" },
+            { name: "About", href: "/about" },
         ]
     },
     {

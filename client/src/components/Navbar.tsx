@@ -36,10 +36,10 @@ export default function Navbar() {
                     {
                         isLoggedIn ? <NavLink to="/my-generations" className="hover:text-indigo-600">My Generations</NavLink>
 
-                            : <NavLink to="#" className="hover:text-indigo-600">About</NavLink>
+                            : <NavLink to="/about" className="hover:text-indigo-600">About</NavLink>
                     }
 
-                    <NavLink to="#" className="hover:text-indigo-600">Contact us</NavLink>
+                    <NavLink to="/contact" className="hover:text-indigo-600">Contact us</NavLink>
 
                 </div>
 
@@ -72,9 +72,9 @@ export default function Navbar() {
                 <NavLink onClick={() => setIsOpen(false)} to="/generate" >Generate</NavLink>
                 {isLoggedIn ?
                     <NavLink onClick={() => setIsOpen(false)} to="/my-generations" >My Generations</NavLink>
-                    : <NavLink onClick={() => setIsOpen(false)} to="#" >About</NavLink>}
+                    : <NavLink onClick={() => setIsOpen(false)} to="/about" >About</NavLink>}
 
-                <NavLink onClick={() => setIsOpen(false)} to="#" >Contact us</NavLink>
+                <NavLink onClick={() => setIsOpen(false)} to="/contact" >Contact us</NavLink>
                 {isLoggedIn
                     ? <button onClick={() => { setIsOpen(false); logout() }}>Logout</button>
                     : <NavLink onClick={() => setIsOpen(false)} to="/login" >Login</NavLink>}
